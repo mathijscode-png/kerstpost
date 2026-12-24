@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Er ligt een envelop voor je klaar. Tik op het zegel en kijk wat je Secret Santa voor je in petto heeft." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d2b27" />
+  <meta property="og:title" content="Post voor Inge" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Er ligt een envelop voor je klaar." />
+  <title>Post voor Inge</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Post voor Inge</h1>
+
+    <noscript>
+      <p class="no-script">Deze envelop gaat alleen open als JavaScript aanstaat in je browser.</p>
+    </noscript>
+
+    <section id="envelope-scene" class="envelope-scene" aria-label="Gesloten envelop">
+      <button type="button" id="btn-open" class="envelope" aria-describedby="open-hint">
+        <span class="visually-hidden">Open de envelop voor Inge</span>
+        <span class="envelope-back" aria-hidden="true"></span>
+        <span class="envelope-sheet" aria-hidden="true"></span>
+        <span class="envelope-pocket" aria-hidden="true"></span>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-name" aria-hidden="true">Voor Inge</span>
+        <span class="seal" aria-hidden="true">
+          <span class="seal-half seal-left">I</span>
+          <span class="seal-half seal-right">I</span>
+        </span>
+      </button>
+      <p id="open-hint" class="open-hint">Tik op het zegel om te openen</p>
+    </section>
+
+    <article id="letter" class="letter" aria-labelledby="letter-title" hidden>
+      <div id="letter-front" class="letter-side">
+        <h2 id="letter-title" class="letter-title" tabindex="-1">Dag Inge,</h2>
+
+        <div class="letter-text">
+          <p>Een doos pralines had ook gekund. Maar die is leeg voor het nieuwe jaar begint, en dan zit je daar.</p>
+          <p>Daarom krijg je iets om naar uit te kijken: een namiddag lachen in Brugge. We gaan samen naar Arnout Van den Bossche!</p>
+          <p>Jij hoeft alleen 28 februari vrij te houden. Ik zorg voor de tickets.</p>
+          <p class="letter-signature">Vrolijk kerstfeest,<br />je Secret Santa</p>
+        </div>
+
+        <section class="ticket" aria-labelledby="ticket-title">
+          <div class="ticket-main">
+            <h3 id="ticket-title" class="ticket-title">Arnout Van den Bossche</h3>
+            <p class="ticket-show"><cite>De Relatiefluisteraar</cite></p>
+            <dl class="ticket-details">
+              <div>
+                <dt>Wanneer</dt>
+                <dd><time datetime="2027-02-28T16:00:00+01:00">zondag 28 februari 2027, 16.00 uur</time></dd>
+              </div>
+              <div>
+                <dt>Waar</dt>
+                <dd>Concertgebouw Brugge</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="ticket-stub">Voor jou <span>en mij</span></p>
+        </section>
+
+        <div class="letter-actions">
+          <button type="button" id="btn-flip" class="action action-primary">Draai brief om</button>
+          <button type="button" id="btn-close" class="action action-secondary">Steek de brief terug</button>
+        </div>
+      </div>
+
+      <div id="letter-back" class="letter-side letter-back is-turned-away">
+        <h3 class="letter-back-title">Alvast een voorproefje</h3>
+        <div id="video" class="video"></div>
+        <div class="letter-actions">
+          <button type="button" id="btn-flip-back" class="action action-primary">Draai brief weer om</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url("../fonts/alfa-slab-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../fonts/patrick-hand.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --night: #0d2b27;
+  --night-light: #1d4f47;
+  --snow: #f3f8f7;
+  --envelope: #c22f3d;
+  --envelope-flap: #d23c4a;
+  --envelope-inside: #7d1824;
+  --gold: #f2b632;
+  --gold-dark: #b87d10;
+  --paper: #fbfdfd;
+  --ink: #17302d;
+  --font-poster: "Alfa Slab One", Rockwell, serif;
+  --font-hand: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Clips the falling envelope and keeps the letter's margins inside the page, */
+/* so a scrollbar only shows when the letter is taller than the window. */
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--snow);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 9%, var(--snow) 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 27%, var(--snow) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 31% 7%, var(--snow) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 91% 71%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(circle at 7% 79%, var(--snow) 0 3px, transparent 4px),
+    radial-gradient(circle at 44% 92%, var(--snow) 0 2px, transparent 3px),
+    radial-gradient(ellipse 80% 60% at 50% 50%, var(--night-light), transparent);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.no-script {
+  margin: 0;
+  padding: 1rem;
+  color: var(--ink);
+  text-align: center;
+  background-color: var(--gold);
+}
+
+/* Neutral main page */
+
+.lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.lobby-title {
+  margin: 0;
+  font-family: var(--font-poster);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Envelope */
+
+.envelope-scene {
+  --envelope-width: min(86vw, 30rem, 90vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 1rem;
+}
+
+.envelope-scene[hidden] {
+  display: none;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: var(--envelope-width);
+  height: calc(var(--envelope-width) * 0.66);
+  padding: 0;
+  border: 0;
+  color: var(--snow);
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-back,
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.envelope-back {
+  background-color: var(--envelope-inside);
+  box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 40%);
+}
+
+.envelope-sheet {
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  left: 5%;
+  height: 88%;
+  border-radius: 3px;
+  background-color: var(--paper);
+}
+
+.envelope-pocket {
+  background: linear-gradient(to top, #a92432, var(--envelope));
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* The perspective sits inside the transform, so the flap needs no 3D parent. */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 62%;
+  background: linear-gradient(to bottom, var(--envelope), var(--envelope-flap));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: perspective(60rem) rotateX(0deg);
+  transform-origin: top;
+}
+
+.envelope-name {
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+  left: 0;
+  font-family: var(--font-poster);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 21%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease-out;
+}
+
+.envelope:hover .seal {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.seal-half {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.3rem solid var(--gold-dark);
+  border-radius: 48% 52% 50% 50% / 52% 49% 51% 48%;
+  color: #5f3d00;
+  font-family: var(--font-poster);
+  font-size: calc(var(--envelope-width) * 0.1);
+  line-height: 1;
+  background-color: var(--gold);
+}
+
+.seal-left {
+  clip-path: polygon(0 0, 54% 0, 43% 28%, 57% 52%, 44% 74%, 52% 100%, 0 100%);
+}
+
+.seal-right {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 52% 100%, 44% 74%, 57% 52%, 43% 28%);
+}
+
+.open-hint {
+  margin: 2rem 0 0;
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+/* Opening sequence, OPENING_DURATION in script.js matches its total length. */
+
+.is-opening .envelope {
+  cursor: default;
+  animation: envelope-drop 0.5s ease-in 2.1s both;
+}
+
+.is-opening .seal-left {
+  animation: seal-left-falls 0.6s ease-in both;
+}
+
+.is-opening .seal-right {
+  animation: seal-right-falls 0.6s ease-in both;
+}
+
+.is-opening .envelope-flap {
+  animation: flap-opens 0.7s ease-in-out 0.4s both;
+}
+
+.is-opening .envelope-sheet {
+  animation: sheet-rises 0.9s cubic-bezier(0.3, 0, 0.2, 1) 1.15s both;
+}
+
+.is-opening .open-hint {
+  visibility: hidden;
+}
+
+@keyframes seal-left-falls {
+  20% { transform: translateX(-6%) rotate(-4deg); opacity: 1; }
+  100% { transform: translate(-70%, 130%) rotate(-50deg); opacity: 0; }
+}
+
+@keyframes seal-right-falls {
+  20% { transform: translateX(6%) rotate(4deg); opacity: 1; }
+  100% { transform: translate(70%, 130%) rotate(50deg); opacity: 0; }
+}
+
+/* Past the halfway point the flap shows its inside and moves behind the sheet. */
+@keyframes flap-opens {
+  0% { transform: perspective(60rem) rotateX(0deg); }
+  50% { background: var(--envelope); }
+  51% { background: var(--envelope-inside); }
+  100% {
+    z-index: -1;
+    background: var(--envelope-inside);
+    transform: perspective(60rem) rotateX(180deg);
+  }
+}
+
+@keyframes sheet-rises {
+  to { transform: translateY(-43%); }
+}
+
+@keyframes envelope-drop {
+  to { transform: translateY(40vh); opacity: 0; }
+}
+
+/* Letter */
+
+.letter {
+  width: min(100% - 2rem, 38rem);
+  margin: 1.5rem auto;
+  padding: 2rem 1.25rem;
+  border-radius: 3px;
+  color: var(--ink);
+  background-color: var(--paper);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 40%);
+  display: grid;
+  animation: letter-arrives 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.letter[hidden] {
+  display: none;
+}
+
+@keyframes letter-arrives {
+  from { transform: translateY(3rem) scale(0.94); opacity: 0; }
+}
+
+/* Both sides share one grid cell, so the paper keeps its size when it turns. */
+.letter-side {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.letter-side.is-turned-away {
+  visibility: hidden;
+}
+
+.letter-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.letter-back-title {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+  background-color: var(--ink);
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* The sides swap while the paper is edge-on, FLIP_HALF_DURATION in script.js. */
+.letter.is-flipping-out {
+  animation: letter-flips-out 0.3s ease-in both;
+}
+
+.letter.is-flipping-in {
+  animation: letter-flips-in 0.3s ease-out both;
+}
+
+@keyframes letter-flips-out {
+  from { transform: perspective(80rem) rotateY(0deg); }
+  to { transform: perspective(80rem) rotateY(90deg); }
+}
+
+@keyframes letter-flips-in {
+  from { transform: perspective(80rem) rotateY(-90deg); }
+  to { transform: perspective(80rem) rotateY(0deg); }
+}
+
+.letter-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-hand);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* The title only takes focus from the script, so it needs no focus ring. */
+.letter-title:focus {
+  outline: none;
+}
+
+.letter-text p {
+  margin: 0 0 1rem;
+}
+
+.letter-text .letter-signature {
+  margin: 1.5rem 0 2rem;
+}
+
+/* Ticket */
+
+.ticket {
+  color: var(--ink);
+  background-color: var(--gold);
+}
+
+.ticket-main {
+  padding: 1.5rem 1.25rem;
+}
+
+.ticket-title {
+  margin: 0;
+  font-family: var(--font-poster);
+  font-size: clamp(1.75rem, 8.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.ticket-show {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.ticket-show cite {
+  font-style: normal;
+}
+
+.ticket-details {
+  margin: 0;
+}
+
+.ticket-details div + div {
+  margin-top: 0.75rem;
+}
+
+.ticket-details dt {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.ticket-details dd {
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* The two notches use the paper colour, so the stub looks torn from the ticket. */
+.ticket-stub {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-top: 3px dashed var(--ink);
+  font-family: var(--font-poster);
+  text-align: center;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  position: absolute;
+  top: -0.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--paper);
+  content: "";
+}
+
+.ticket-stub::before {
+  left: -0.75rem;
+}
+
+.ticket-stub::after {
+  right: -0.75rem;
+}
+
+/* Actions */
+
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.action {
+  display: inline-flex;
+  flex: 1 1 13rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-primary {
+  color: var(--snow);
+  background-color: var(--ink);
+}
+
+.action-primary:hover {
+  background-color: var(--night-light);
+}
+
+.action-secondary {
+  color: var(--ink);
+  background-color: transparent;
+}
+
+.action-secondary:hover {
+  background-color: #dfeae8;
+}
+
+.action:focus-visible {
+  outline-color: var(--envelope);
+  outline-offset: 3px;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media only screen and (min-width: 40em) {
+  .letter {
+    margin: 3rem auto;
+    padding: 3rem;
+  }
+
+  .ticket {
+    display: grid;
+    grid-template-columns: 1fr 9rem;
+  }
+
+  .ticket-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 0;
+    border-left: 3px dashed var(--ink);
+  }
+
+  .ticket-stub::before,
+  .ticket-stub::after {
+    right: auto;
+    left: -0.8rem;
+  }
+
+  .ticket-stub::before {
+    top: -0.75rem;
+  }
+
+  .ticket-stub::after {
+    top: auto;
+    bottom: -0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .seal {
+    animation: none;
+    transition: none;
+  }
+}
