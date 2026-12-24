@@ -1,4 +1,4 @@
-# IgneEnveloppe
+# Kerstpost
 
 Two static pages (HTML, CSS, JS, no build step) where someone unwraps a virtual gift:
 - `inge/index.html`: an envelope for Inge.
