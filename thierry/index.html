@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Er ligt een cadeau voor je klaar. Tik op het pakje, trek de strik los en kijk wat je zus voor je in petto heeft." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#13233f" />
+  <meta property="og:title" content="Een cadeau voor Thierry" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Er ligt een cadeau voor je klaar." />
+  <title>Een cadeau voor Thierry</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/thierry.css" />
+  <link rel="icon" href="../img/favicon-thierry.svg" type="image/svg+xml" />
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Een cadeau voor Thierry</h1>
+
+    <noscript>
+      <p class="no-script">Dit cadeau gaat alleen open als JavaScript aanstaat in je browser.</p>
+    </noscript>
+
+    <section id="envelope-scene" class="envelope-scene" aria-label="Ingepakt cadeau">
+      <button type="button" id="btn-open" class="gift" aria-describedby="open-hint">
+        <span class="visually-hidden">Pak het cadeau voor Thierry uit</span>
+        <span class="gift-sheet" aria-hidden="true"></span>
+        <span class="gift-box" aria-hidden="true"></span>
+        <span class="gift-lid" aria-hidden="true"></span>
+        <span class="gift-bow" aria-hidden="true">
+          <span class="bow-tail bow-tail-left"></span>
+          <span class="bow-tail bow-tail-right"></span>
+          <span class="bow-loop bow-loop-left"></span>
+          <span class="bow-loop bow-loop-right"></span>
+          <span class="bow-knot"></span>
+        </span>
+        <span class="gift-tag" aria-hidden="true">Voor Thierry</span>
+      </button>
+      <p id="open-hint" class="open-hint">Tik op het pakje om het uit te pakken</p>
+    </section>
+
+    <article id="letter" class="letter" aria-labelledby="letter-title" hidden>
+      <div id="letter-front" class="letter-side">
+        <h2 id="letter-title" class="letter-title" tabindex="-1">Dag Thierry,</h2>
+
+        <div class="letter-text">
+          <p>Sokken, een fles wijn, een scheurkalender: ik heb het allemaal overwogen.</p>
+          <p>Maar van een goede lach heb je meer. Op 28 februari word je in Brugge verwacht, bij Arnout Van den Bossche!</p>
+          <p>Draai deze brief om voor een eerste les, over de wasmand.</p>
+          <p class="letter-signature">Vrolijk kerstfeest,<br />je zus</p>
+        </div>
+
+        <section class="ticket" aria-labelledby="ticket-title">
+          <div class="ticket-main">
+            <h3 id="ticket-title" class="ticket-title">Arnout Van den Bossche</h3>
+            <p class="ticket-show"><cite>De Relatiefluisteraar</cite></p>
+            <dl class="ticket-details">
+              <div>
+                <dt>Wanneer</dt>
+                <dd><time datetime="2027-02-28T16:00:00+01:00">zondag 28 februari 2027, 16.00 uur</time></dd>
+              </div>
+              <div>
+                <dt>Waar</dt>
+                <dd>Concertgebouw Brugge</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="ticket-stub">Voor Thierry</p>
+        </section>
+
+        <div class="letter-actions">
+          <button type="button" id="btn-flip" class="action action-primary">Draai brief om</button>
+          <button type="button" id="btn-close" class="action action-secondary">Pak het weer in</button>
+        </div>
+      </div>
+
+      <div id="letter-back" class="letter-side letter-back is-turned-away">
+        <h3 class="letter-back-title">Alvast een voorproefje</h3>
+        <div id="video" class="video"></div>
+        <div class="letter-actions">
+          <button type="button" id="btn-flip-back" class="action action-primary">Draai brief weer om</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <script src="../js/script.js"></script>
+</body>
+</html>
